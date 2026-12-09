@@ -1,0 +1,15 @@
+{% extends "cuentas/base.html" %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block content %}
+<h1>Iniciar sesión</h1>
+<p>Ingresa con una de las cuentas de prueba o con una cuenta que hayas creado.</p>
+<form method="post">
+  {% csrf_token %}
+  <label for="username">Nombre de usuario</label>
+  <input id="username" name="username" autocomplete="username" required>
+  <label for="password">Contraseña</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+  <button type="submit">Entrar</button>
+</form>
+<p class="muted">La página privada requiere una sesión autenticada. La sesión anónima se crea al visitar esta pantalla.</p>
+{% endblock %}

@@ -1,0 +1,2 @@
+Django>=5.2,<6.0
+django-sslserver>=0.22,<0.23

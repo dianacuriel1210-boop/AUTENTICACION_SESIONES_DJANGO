@@ -1,0 +1,9 @@
+{% extends "cuentas/base.html" %}
+{% block title %}Página protegida{% endblock %}
+{% block content %}
+<h1>Área protegida</h1>
+<p>Has iniciado sesión como <strong>{{ request.user.username }}</strong>.</p>
+<p>Esta página solo se muestra a usuarios autenticados.</p>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Cerrar sesión</button></form>
+<p class="muted">La sesión expira tras 180 segundos de inactividad. Para comprobarlo, espera el plazo desde el último guardado de actividad y vuelve a cargar esta página.</p>
+{% endblock %}
